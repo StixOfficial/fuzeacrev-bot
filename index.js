@@ -48,7 +48,7 @@ client.once("clientReady", async () => {
 client.on("interactionCreate", async (interaction) => {
   try {
 
-    // /review
+    // /review command
     if (interaction.isChatInputCommand() && interaction.commandName === "review") {
       await interaction.deferReply({ flags: 64 });
 
@@ -102,7 +102,7 @@ client.on("interactionCreate", async (interaction) => {
 
       const embed = new EmbedBuilder()
         .setColor(0xfd2928)
-        .setTitle(`Review from <@${interaction.user.id}> | Total reviews: ${reviewCount}`)
+        .setTitle(`Total reviews: ${reviewCount}`)
         .setThumbnail(interaction.user.displayAvatarURL({ size: 256 }))
         .addFields(
           { name: "Rating", value: "⭐".repeat(Number(rating)), inline: false },
@@ -111,7 +111,11 @@ client.on("interactionCreate", async (interaction) => {
         .setFooter({ text: interaction.user.username })
         .setTimestamp();
 
-      await channel.send({ embeds: [embed] });
+      await channel.send({
+        content: `Review from ${interaction.user}`,
+        embeds: [embed],
+        allowedMentions: { parse: ["users"] }
+      });
 
       return interaction.editReply({
         content: "Thank you for leaving a review! ❤️"
@@ -124,4 +128,3 @@ client.on("interactionCreate", async (interaction) => {
 });
 
 client.login(process.env.TOKEN);
-
